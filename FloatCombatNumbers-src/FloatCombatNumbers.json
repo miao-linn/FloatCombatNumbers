@@ -1,0 +1,11 @@
+{
+  "id": "FloatCombatNumbers",
+  "name": "Float Combat Numbers",
+  "author": "miao-linn",
+  "description": "Damage, block and damage taken are settled and displayed as decimals instead of being truncated to integers. Card and monster base values stay unchanged. Settings live in config.json next to the DLL.",
+  "version": "0.2.4",
+  "has_dll": true,
+  "has_pck": false,
+  "affects_gameplay": true,
+  "min_game_version": "0.114.0"
+}

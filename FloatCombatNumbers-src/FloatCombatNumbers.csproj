@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>FloatCombatNumbers</AssemblyName>
+    <RootNamespace>FloatCombatNumbers</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!--
+    游戏程序集引用位置，按优先级解析：
+      1. -p:GameDir=<游戏安装目录>   例如 -p:GameDir="D:\Steam\steamapps\common\Slay the Spire 2"
+      2. 环境变量 STS2_GAME_DIR
+      3. ./libs （把三个 dll 手动拷进来时的兜底）
+    这些 dll 只做编译期引用（Private=false），不会复制到输出，也不会随 Mod 分发。
+  -->
+  <PropertyGroup>
+    <ModLibDir Condition="'$(ModLibDir)' == '' and '$(GameDir)' != ''">$(GameDir)\data_sts2_windows_x86_64\</ModLibDir>
+    <ModLibDir Condition="'$(ModLibDir)' == '' and '$(STS2_GAME_DIR)' != ''">$(STS2_GAME_DIR)\data_sts2_windows_x86_64\</ModLibDir>
+    <ModLibDir Condition="'$(ModLibDir)' == ''">libs\</ModLibDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(ModLibDir)sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(ModLibDir)GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ModLibDir)0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 引用缺失时给出可读提示，而不是一堆 CS0246。 -->
+  <Target Name="CheckModReferences" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(ModLibDir)sts2.dll')"
+           Text="找不到游戏程序集：$(ModLibDir)sts2.dll。请用 -p:GameDir=&quot;你的游戏安装目录&quot; 指定，或把 sts2.dll / GodotSharp.dll / 0Harmony.dll 拷到工程的 libs\ 目录。" />
+    <Error Condition="!Exists('$(ModLibDir)GodotSharp.dll')"
+           Text="找不到 $(ModLibDir)GodotSharp.dll。" />
+    <Error Condition="!Exists('$(ModLibDir)0Harmony.dll')"
+           Text="找不到 $(ModLibDir)0Harmony.dll。" />
+  </Target>
+</Project>

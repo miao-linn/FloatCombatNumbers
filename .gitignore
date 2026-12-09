@@ -1,0 +1,32 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.pdb
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Game assemblies used only at compile time (never redistributed)
+libs/
+**/libs/
+
+# Local deployment folder: built DLL + a copy of the manifest,
+# meant for <game>/mods/FloatCombatNumbers/ and not for version control.
+/FloatCombatNumbers/
+
+# Runtime state written next to the mod DLL
+config.json
+hp-state.json
+
+# Release packaging
+*.zip
+/dist/
